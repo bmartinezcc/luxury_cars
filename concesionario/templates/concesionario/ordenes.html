@@ -1,0 +1,57 @@
+{% extends 'concesionario/base.html' %}
+{% load humanize %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1 class="h3">Taller</h1>
+    <a href="{% url 'crear_orden' %}" class="btn btn-warning">Nueva orden</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <select name="estado" class="form-select w-25">
+        <option value="">Todos los estados</option>
+        {% for valor, nombre in estados %}
+        <option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-dark">Filtrar</button>
+</form>
+
+<table class="table table-hover align-middle bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr><th>N°</th><th>Patente</th><th>Vehículo</th><th>Cliente</th><th>Mecánico</th><th>Costo</th><th>Estado</th><th>Avanzar</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for orden in ordenes %}
+        <tr>
+            <td>{{ orden.id }}</td>
+            <td><strong>{{ orden.patente }}</strong></td>
+            <td>{{ orden.marca }} {{ orden.modelo }}</td>
+            <td>{{ orden.cliente }}</td>
+            <td>{{ orden.mecanico.username }}</td>
+            <td>${{ orden.costo|intcomma }}</td>
+            <td><span class="badge text-bg-dark">{{ orden.get_estado_display }}</span></td>
+            <td>
+                {% for valor, nombre in orden.estados_siguientes %}
+                <form method="post" action="{% url 'estado_orden' orden.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="estado" value="{{ valor }}">
+                    <button class="btn btn-sm btn-warning">{{ nombre }}</button>
+                </form>
+                {% empty %}
+                <span class="text-muted small">Finalizada</span>
+                {% endfor %}
+            </td>
+            <td class="text-end">
+                <a href="{% url 'editar_orden' orden.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                {% if rol == 'ADMIN' %}
+                <a href="{% url 'eliminar_orden' orden.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9" class="text-center text-muted">No hay órdenes.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

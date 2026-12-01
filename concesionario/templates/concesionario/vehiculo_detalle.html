@@ -1,0 +1,39 @@
+{% extends 'concesionario/base.html' %}
+{% load humanize %}
+
+{% block contenido %}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-warning">
+                <h1 class="h4 m-0">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h1>
+            </div>
+            <div class="card-body">
+                <p class="display-6 fw-bold">${{ vehiculo.precio|intcomma }}</p>
+                <table class="table">
+                    <tr><th>Marca</th><td>{{ vehiculo.marca }} ({{ vehiculo.marca.pais }})</td></tr>
+                    <tr><th>Año</th><td>{{ vehiculo.anio }}</td></tr>
+                    <tr><th>Color</th><td>{{ vehiculo.color }}</td></tr>
+                    <tr><th>Kilometraje</th><td>{{ vehiculo.kilometraje|intcomma }} km</td></tr>
+                    <tr><th>Estado</th><td>{{ vehiculo.get_estado_display }}</td></tr>
+                    <tr><th>Fecha de ingreso</th><td>{{ vehiculo.fecha_ingreso|date:"d-m-Y" }}</td></tr>
+                </table>
+                <a href="{% url 'lista_vehiculos' %}" class="btn btn-secondary">Volver</a>
+                {% if rol != 'MECANICO' %}
+                <a href="{% url 'editar_vehiculo' vehiculo.id %}" class="btn btn-outline-primary">Editar</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-header">Código QR del vehículo</div>
+            <div class="card-body">
+                <img src="data:image/png;base64,{{ qr }}" class="img-fluid border" alt="Código QR">
+                <p class="small text-muted mt-2">Al escanearlo se abre la ficha pública del vehículo.</p>
+                <a href="{{ url }}" target="_blank" class="btn btn-sm btn-dark">Ver ficha</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

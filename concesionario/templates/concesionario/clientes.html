@@ -1,0 +1,38 @@
+{% extends 'concesionario/base.html' %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1 class="h3">Clientes</h1>
+    <a href="{% url 'crear_cliente' %}" class="btn btn-warning">Nuevo cliente</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="buscar" value="{{ buscar }}" class="form-control w-50" placeholder="Buscar por nombre o RUT">
+    <button class="btn btn-dark">Buscar</button>
+    <a href="{% url 'lista_clientes' %}" class="btn btn-outline-secondary">Limpiar</a>
+</form>
+
+<table class="table table-hover bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr><th>RUT</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.rut }}</td>
+            <td>{{ cliente.nombre }}</td>
+            <td>{{ cliente.email }}</td>
+            <td>{{ cliente.telefono }}</td>
+            <td class="text-end">
+                <a href="{% url 'editar_cliente' cliente.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                {% if rol == 'ADMIN' %}
+                <a href="{% url 'eliminar_cliente' cliente.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No se encontraron clientes.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

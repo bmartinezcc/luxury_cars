@@ -1,0 +1,83 @@
+{% extends 'concesionario/base.html' %}
+{% load humanize %}
+
+{% block contenido %}
+<h1 class="h3 mb-4">Panel principal</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-dark h-100">
+            <div class="card-body">
+                <div class="text-warning small">Autos disponibles</div>
+                <div class="fs-2 fw-bold">{{ disponibles }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-dark h-100">
+            <div class="card-body">
+                <div class="text-warning small">Autos vendidos</div>
+                <div class="fs-2 fw-bold">{{ ventas }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning h-100">
+            <div class="card-body">
+                <div class="small">Ingresos por ventas</div>
+                <div class="fs-4 fw-bold">${{ ingresos|intcomma }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-dark h-100">
+            <div class="card-body">
+                <div class="text-warning small">Órdenes activas en taller</div>
+                <div class="fs-2 fw-bold">{{ ordenes_activas }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">Autos vendidos por marca</div>
+            <div class="card-body">
+                <canvas id="grafico"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">Actividad reciente</div>
+            <ul class="list-group list-group-flush">
+                {% for registro in actividad %}
+                <li class="list-group-item small">
+                    {{ registro.descripcion }}
+                    <div class="text-muted">{{ registro.usuario.username }} - {{ registro.fecha|date:"d-m-Y H:i" }}</div>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No hay actividad.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+{{ grafico|json_script:"datos" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const datos = JSON.parse(document.getElementById('datos').textContent);
+    new Chart(document.getElementById('grafico'), {
+        type: 'bar',
+        data: {
+            labels: datos.marcas,
+            datasets: [{ label: 'Autos vendidos', data: datos.totales, backgroundColor: '#ffc107' }]
+        }
+    });
+</script>
+{% endblock %}

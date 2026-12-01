@@ -1,0 +1,32 @@
+{% extends 'concesionario/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-warning">
+                <h1 class="h5 m-0">{{ titulo }}</h1>
+            </div>
+            <div class="card-body">
+                {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for campo in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ campo.label }}</label>
+                        {{ campo }}
+                        {% for error in campo.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-warning">Guardar</button>
+                    <a href="{% url volver %}" class="btn btn-secondary">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

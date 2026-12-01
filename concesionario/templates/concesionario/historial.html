@@ -1,0 +1,33 @@
+{% extends 'concesionario/base.html' %}
+
+{% block contenido %}
+<h1 class="h3 mb-3">Historial de operaciones</h1>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <select name="accion" class="form-select w-25">
+        <option value="">Todas las operaciones</option>
+        {% for valor, nombre in acciones %}
+        <option value="{{ valor }}" {% if accion == valor %}selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-dark">Filtrar</button>
+</form>
+
+<table class="table table-hover bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr><th>Fecha y hora</th><th>Usuario</th><th>Operación</th><th>Detalle</th></tr>
+    </thead>
+    <tbody>
+        {% for registro in registros %}
+        <tr>
+            <td>{{ registro.fecha|date:"d-m-Y H:i:s" }}</td>
+            <td>{{ registro.usuario.username }}</td>
+            <td>{{ registro.get_accion_display }}</td>
+            <td>{{ registro.descripcion }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">No hay registros.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'concesionario/base.html' %}
+{% load humanize %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1 class="h3">Ventas</h1>
+    <a href="{% url 'crear_venta' %}" class="btn btn-warning">Nueva cotización</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <select name="estado" class="form-select w-25">
+        <option value="">Todos los estados</option>
+        {% for valor, nombre in estados %}
+        <option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-dark">Filtrar</button>
+</form>
+
+<table class="table table-hover align-middle bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr><th>N°</th><th>Fecha</th><th>Vehículo</th><th>Cliente</th><th>Vendedor</th><th>Precio final</th><th>Estado</th><th>Cambiar estado</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for venta in ventas %}
+        <tr>
+            <td>{{ venta.id }}</td>
+            <td>{{ venta.fecha|date:"d-m-Y" }}</td>
+            <td>{{ venta.vehiculo }}</td>
+            <td>{{ venta.cliente }}</td>
+            <td>{{ venta.vendedor.username }}</td>
+            <td>${{ venta.precio_final|intcomma }}</td>
+            <td><span class="badge text-bg-dark">{{ venta.get_estado_display }}</span></td>
+            <td>
+                {% if venta.estados_siguientes %}
+                <form method="post" action="{% url 'estado_venta' venta.id %}" class="d-flex gap-1">
+                    {% csrf_token %}
+                    <select name="estado" class="form-select form-select-sm">
+                        {% for valor, nombre in venta.estados_siguientes %}
+                        <option value="{{ valor }}">{{ nombre }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-sm btn-warning">OK</button>
+                </form>
+                {% else %}
+                <span class="text-muted small">Finalizada</span>
+                {% endif %}
+            </td>
+            <td class="text-end">
+                {% if venta.estado == 'COTIZACION' %}
+                <a href="{% url 'editar_venta' venta.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                {% endif %}
+                {% if rol == 'ADMIN' %}
+                <a href="{% url 'eliminar_venta' venta.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9" class="text-center text-muted">No hay ventas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

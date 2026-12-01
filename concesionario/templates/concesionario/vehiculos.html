@@ -1,0 +1,93 @@
+{% extends 'concesionario/base.html' %}
+{% load humanize %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1 class="h3">Vehículos</h1>
+    {% if rol != 'MECANICO' %}
+    <a href="{% url 'crear_vehiculo' %}" class="btn btn-warning">Nuevo vehículo</a>
+    {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="buscar" value="{{ buscar }}" class="form-control" placeholder="Buscar por marca o modelo">
+    </div>
+    <div class="col-md-2">
+        <select name="marca" class="form-select">
+            <option value="">Todas las marcas</option>
+            {% for m in marcas %}
+            <option value="{{ m.id }}" {% if marca == m.id|stringformat:"s" %}selected{% endif %}>{{ m.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="estado" class="form-select">
+            <option value="">Todos los estados</option>
+            {% for valor, nombre in estados %}
+            <option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="orden" class="form-select">
+            <option value="">Más recientes</option>
+            <option value="menor" {% if orden == 'menor' %}selected{% endif %}>Menor precio</option>
+            <option value="mayor" {% if orden == 'mayor' %}selected{% endif %}>Mayor precio</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-dark">Filtrar</button>
+        <a href="{% url 'lista_vehiculos' %}" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-hover align-middle bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr><th>Vehículo</th><th>Año</th><th>Color</th><th>Kilometraje</th><th>Precio</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for vehiculo in pagina %}
+        <tr>
+            <td><strong>{{ vehiculo.marca }}</strong> {{ vehiculo.modelo }}</td>
+            <td>{{ vehiculo.anio }}</td>
+            <td>{{ vehiculo.color }}</td>
+            <td>{{ vehiculo.kilometraje|intcomma }} km</td>
+            <td>${{ vehiculo.precio|intcomma }}</td>
+            <td>
+                {% if vehiculo.estado == 'DISPONIBLE' %}
+                <span class="badge text-bg-success">{{ vehiculo.get_estado_display }}</span>
+                {% elif vehiculo.estado == 'RESERVADO' %}
+                <span class="badge text-bg-warning">{{ vehiculo.get_estado_display }}</span>
+                {% else %}
+                <span class="badge text-bg-secondary">{{ vehiculo.get_estado_display }}</span>
+                {% endif %}
+            </td>
+            <td class="text-end">
+                <a href="{% url 'detalle_vehiculo' vehiculo.id %}" class="btn btn-sm btn-outline-dark">Ver</a>
+                {% if rol != 'MECANICO' %}
+                <a href="{% url 'editar_vehiculo' vehiculo.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                {% endif %}
+                {% if rol == 'ADMIN' %}
+                <a href="{% url 'eliminar_vehiculo' vehiculo.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted">No se encontraron vehículos.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if pagina.has_previous %}
+        <li class="page-item"><a class="page-link" href="?{{ filtros }}&page={{ pagina.previous_page_number }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item active"><span class="page-link">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span></li>
+        {% if pagina.has_next %}
+        <li class="page-item"><a class="page-link" href="?{{ filtros }}&page={{ pagina.next_page_number }}">Siguiente</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}

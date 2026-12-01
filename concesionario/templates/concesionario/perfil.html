@@ -1,0 +1,21 @@
+{% extends 'concesionario/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-warning">Mi perfil</div>
+            <div class="card-body">
+                <table class="table">
+                    <tr><th>Usuario</th><td>{{ user.username }}</td></tr>
+                    <tr><th>Nombre</th><td>{{ user.first_name }} {{ user.last_name }}</td></tr>
+                    <tr><th>Correo</th><td>{{ user.email }}</td></tr>
+                    <tr><th>Rol</th><td>{{ user.perfil.get_rol_display }}</td></tr>
+                </table>
+                <a href="{% url 'editar_perfil' %}" class="btn btn-warning">Editar mis datos</a>
+                <a href="{% url 'cambiar_clave' %}" class="btn btn-outline-dark">Cambiar contraseña</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
