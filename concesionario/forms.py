@@ -21,13 +21,13 @@ class Bootstrap:
 class MarcaForm(Bootstrap, forms.ModelForm):
     class Meta:
         model = Marca
-        fields = ["nombre", "pais"]
+        fields = ["nombre", "pais", "logo_url"]
 
 
 class VehiculoForm(Bootstrap, forms.ModelForm):
     class Meta:
         model = Vehiculo
-        fields = ["marca", "modelo", "anio", "color", "kilometraje", "precio"]
+        fields = ["marca", "modelo", "anio", "color", "kilometraje", "precio", "imagen_url"]
 
     def clean_anio(self):
         anio = self.cleaned_data["anio"]

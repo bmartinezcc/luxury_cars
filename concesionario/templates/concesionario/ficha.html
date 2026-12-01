@@ -13,6 +13,11 @@
         <div class="col-md-6">
             <p class="text-warning fw-bold text-center">LUXURY CARS</p>
             <div class="card bg-black text-light border-warning">
+                {% if vehiculo.imagen_url %}
+                <div class="ratio ratio-16x9">
+                    <img src="{{ vehiculo.imagen_url }}" alt="{{ vehiculo }}" class="card-img-top object-fit-cover">
+                </div>
+                {% endif %}
                 <div class="card-body p-4">
                     <h1 class="h3">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h1>
                     <p class="text-secondary">{{ vehiculo.anio }} - {{ vehiculo.color }}</p>

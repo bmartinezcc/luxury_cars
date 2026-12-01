@@ -25,31 +25,38 @@ class Command(BaseCommand):
             usuarios[nombre] = usuario
 
         marcas = {}
-        for nombre, pais in [
-            ("Ferrari", "Italia"), ("Lamborghini", "Italia"), ("Porsche", "Alemania"),
-            ("Mercedes-Benz", "Alemania"), ("BMW", "Alemania"), ("Rolls-Royce", "Reino Unido"),
-            ("Bentley", "Reino Unido"), ("Aston Martin", "Reino Unido"),
+        for nombre, pais, logo in [
+            ("Ferrari", "Italia", "https://cdn.simpleicons.org/ferrari"),
+            ("Lamborghini", "Italia", "https://cdn.simpleicons.org/lamborghini"),
+            ("Porsche", "Alemania", "https://cdn.simpleicons.org/porsche"),
+            ("Mercedes-Benz", "Alemania", "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Star_2022.svg?width=300"),
+            ("BMW", "Alemania", "https://cdn.simpleicons.org/bmw"),
+            ("Rolls-Royce", "Reino Unido", "https://cdn.simpleicons.org/rollsroyce"),
+            ("Bentley", "Reino Unido", "https://cdn.simpleicons.org/bentley"),
+            ("Aston Martin", "Reino Unido", "https://cdn.simpleicons.org/astonmartin"),
         ]:
-            marcas[nombre] = Marca.objects.create(nombre=nombre, pais=pais)
+            marcas[nombre] = Marca.objects.create(nombre=nombre, pais=pais, logo_url=logo)
 
+        imagen = "https://commons.wikimedia.org/wiki/Special:FilePath/{}?width=800"
         vehiculos = []
-        for marca, modelo, anio, color, km, precio in [
-            ("Ferrari", "296 GTB", 2024, "Rojo", 3200, 389000000),
-            ("Ferrari", "Roma", 2023, "Azul", 8500, 279000000),
-            ("Lamborghini", "Huracán EVO", 2022, "Verde", 12000, 330000000),
-            ("Lamborghini", "Urus S", 2024, "Negro", 1500, 315000000),
-            ("Porsche", "911 Carrera S", 2025, "Gris", 0, 185000000),
-            ("Porsche", "Taycan Turbo", 2023, "Blanco", 9800, 172000000),
-            ("Mercedes-Benz", "AMG G 63", 2024, "Negro", 4500, 229000000),
-            ("Mercedes-Benz", "Clase S 580", 2023, "Plateado", 15000, 159000000),
-            ("BMW", "M8 Competition", 2023, "Azul", 11000, 145000000),
-            ("Rolls-Royce", "Ghost", 2023, "Blanco", 6000, 520000000),
-            ("Rolls-Royce", "Cullinan", 2024, "Negro", 2500, 610000000),
-            ("Bentley", "Continental GT", 2023, "Verde", 7200, 299000000),
-            ("Aston Martin", "DB12", 2024, "Plateado", 1800, 289000000),
+        for marca, modelo, anio, color, km, precio, foto in [
+            ("Ferrari", "296 GTB", 2024, "Rojo", 3200, 389000000, "2022_Ferrari_296_GTB_1.jpg"),
+            ("Ferrari", "Roma", 2023, "Azul", 8500, 279000000, "2021_Ferrari_Roma_1.jpg"),
+            ("Lamborghini", "Huracán EVO", 2022, "Naranjo", 12000, 330000000, "2022_Lamborghini_Huracan_EVO_Orange.jpg"),
+            ("Lamborghini", "Urus S", 2024, "Negro", 1500, 315000000, "2023_Lamborghini_Urus_S_1.jpg"),
+            ("Porsche", "911 Carrera S", 2025, "Gris", 0, 185000000, "2020_Porsche_911_992_Carrera_S.jpg"),
+            ("Porsche", "Taycan Turbo", 2023, "Blanco", 9800, 172000000, "Porsche_Taycan_Turbo_Classic-Gala_2022_1X7A0360.jpg"),
+            ("Mercedes-Benz", "AMG G 63", 2024, "Negro", 4500, 229000000, "Mercedes-AMG_G_63_%28W464%29_front.jpg"),
+            ("Mercedes-Benz", "Clase S 580", 2023, "Plateado", 15000, 159000000, "Mercedes-Benz_W223_1X7A7340.jpg"),
+            ("BMW", "M8 Competition", 2023, "Azul", 11000, 145000000, "BMW_F92_M8_Competition_xDrive_Barcelona_Blue_Metallic.jpg"),
+            ("Rolls-Royce", "Ghost", 2023, "Azul", 6000, 520000000, "Rolls-Royce_Ghost_II_IAA_2021_1X7A0005.jpg"),
+            ("Rolls-Royce", "Cullinan", 2024, "Blanco", 2500, 610000000, "2019_Rolls-Royce_Cullinan_in_Arctic_White%2C_front_left.jpg"),
+            ("Bentley", "Continental GT", 2023, "Azul", 7200, 299000000, "Bentley_Continental_GT_%283rd_gen.%29_Azure_1X7A6807.jpg"),
+            ("Aston Martin", "DB12", 2024, "Plateado", 1800, 289000000, "Aston_Martin_DB12_1X7A1921.jpg"),
         ]:
             vehiculos.append(Vehiculo.objects.create(
-                marca=marcas[marca], modelo=modelo, anio=anio, color=color, kilometraje=km, precio=precio
+                marca=marcas[marca], modelo=modelo, anio=anio, color=color, kilometraje=km, precio=precio,
+                imagen_url=imagen.format(foto),
             ))
 
         clientes = []

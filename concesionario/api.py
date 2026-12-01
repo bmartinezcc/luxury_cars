@@ -7,7 +7,7 @@ from .models import Historial, Vehiculo
 class VehiculoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Vehiculo
-        fields = ["id", "marca", "modelo", "anio", "color", "kilometraje", "precio", "estado"]
+        fields = ["id", "marca", "modelo", "anio", "color", "kilometraje", "precio", "imagen_url", "estado"]
         read_only_fields = ["estado"]
 
 

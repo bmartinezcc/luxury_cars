@@ -8,10 +8,21 @@
             <div class="card-header bg-dark text-warning">
                 <h1 class="h4 m-0">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h1>
             </div>
+            {% if vehiculo.imagen_url %}
+            <div class="ratio ratio-16x9">
+                <img src="{{ vehiculo.imagen_url }}" alt="{{ vehiculo }}" class="object-fit-cover">
+            </div>
+            {% endif %}
             <div class="card-body">
                 <p class="display-6 fw-bold">${{ vehiculo.precio|intcomma }}</p>
                 <table class="table">
-                    <tr><th>Marca</th><td>{{ vehiculo.marca }} ({{ vehiculo.marca.pais }})</td></tr>
+                    <tr>
+                        <th>Marca</th>
+                        <td>
+                            {% if vehiculo.marca.logo_url %}<img src="{{ vehiculo.marca.logo_url }}" alt="Logo {{ vehiculo.marca }}" width="24" height="24" class="object-fit-contain me-1">{% endif %}
+                            {{ vehiculo.marca }} ({{ vehiculo.marca.pais }})
+                        </td>
+                    </tr>
                     <tr><th>Año</th><td>{{ vehiculo.anio }}</td></tr>
                     <tr><th>Color</th><td>{{ vehiculo.color }}</td></tr>
                     <tr><th>Kilometraje</th><td>{{ vehiculo.kilometraje|intcomma }} km</td></tr>

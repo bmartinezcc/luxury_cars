@@ -19,6 +19,7 @@ class Perfil(models.Model):
 class Marca(models.Model):
     nombre = models.CharField(max_length=50, unique=True)
     pais = models.CharField("país", max_length=50)
+    logo_url = models.URLField("URL del logo", blank=True)
 
     def __str__(self):
         return self.nombre
@@ -36,6 +37,7 @@ class Vehiculo(models.Model):
     color = models.CharField(max_length=40)
     kilometraje = models.PositiveIntegerField(default=0)
     precio = models.PositiveIntegerField()
+    imagen_url = models.URLField("URL de la imagen", max_length=300, blank=True)
     estado = models.CharField(max_length=10, choices=ESTADOS, default="DISPONIBLE")
     fecha_ingreso = models.DateField(auto_now_add=True)
 
