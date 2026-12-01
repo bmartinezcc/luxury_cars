@@ -102,7 +102,7 @@ o desde el navegador en la interfaz de Django REST Framework.
 
 ## 5. URL del sistema publicado
 
-https://__________.pythonanywhere.com
+https://baastirt.pythonanywhere.com
 
 ---
 
